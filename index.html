@@ -32,6 +32,15 @@ h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.05;margin:0}
 .dl:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ol)}
 .dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .dl svg{width:26px;height:26px}
+.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta .btns{justify-content:center}
+.gp{display:inline-flex;align-items:center;gap:10px;background:#1b1b1b;color:#fff;font:800 22px/1 "Baloo 2",sans-serif;padding:11px 22px 11px 18px;border:3px solid var(--ol);border-radius:18px;box-shadow:0 5px 0 var(--ol);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.gp small{display:block;font:600 12px/1.2 "Be Vietnam Pro",sans-serif;opacity:.85;margin-bottom:2px}
+.gp svg{width:26px;height:26px;color:#3ddc84}
+a.gp[href]:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ol)}
+.gp:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gp.soon{background:#3a3a3a;cursor:default}
+.gp.soon svg{color:#9fd8b6}
 .meta{font-size:14px;margin:14px 0 0;color:#4a3a28}
 .phone{justify-self:center;width:min(100%,300px);border:10px solid var(--ol);border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;box-shadow:0 0 0 4px #fff6;background:#1a3816;align-self:end}
 .bamboo{position:absolute;inset:auto 0 0 0;height:60%;pointer-events:none;opacity:.9}
@@ -97,9 +106,14 @@ footer a{color:#fff6dc}
 <h1 class="logo">Flappy<br>Chicken</h1>
 <p class="tag">Gà Hóa Phượng</p>
 <p class="lead">Chạm để vỗ cánh, lách qua lũy tre làng. Mỗi khe vượt qua, quả trứng lớn dần thành gà con, gà trống, Gà Lửa rồi hóa <b>Phượng Hoàng</b>. Còn cả làng thì cứ tìm cách phá bạn.</p>
+<div class="btns">
 <a class="dl" id="dl" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.apk">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
 Tải APK cho Android</a>
+<a class="gp soon" aria-disabled="true" data-play="https://play.google.com/store/apps/details?id=com.flappychicken.game">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>
+<span><small>Sắp có trên</small>Google Play</span></a>
+</div>
 <p class="meta">Phiên bản 0.8.0 (thử nghiệm) · 56 MB · Android 7.0 trở lên · iOS sắp có</p>
 </div>
 <div class="phone"><img src="assets/play.png" width="420" height="746" alt="Màn chơi: chú gà bay giữa các cây tre, điểm số ở trên cùng"></div>
@@ -169,9 +183,14 @@ Tải APK cho Android</a>
 <div class="cta">
 <h3>Sẵn sàng hóa Phượng?</h3>
 <p>Miễn phí, không cần tài khoản, chơi được cả khi không có mạng.</p>
+<div class="btns">
 <a class="dl" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.apk">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
 Tải APK</a>
+<a class="gp soon" aria-disabled="true" data-play="https://play.google.com/store/apps/details?id=com.flappychicken.game">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>
+<span><small>Sắp có trên</small>Google Play</span></a>
+</div>
 <p style="margin:16px 0 0;font-size:14px">Các bản cũ và ghi chú thay đổi: <a style="color:#fff6dc" href="https://github.com/VinhNV8/flappy-chicken/releases">GitHub Releases</a></p>
 </div>
 </div>
@@ -196,6 +215,11 @@ Tải APK</a>
     if (e.key === 'ArrowLeft') { e.preventDefault(); rail.scrollBy({left: -step(), behavior: 'smooth'}); }
   });
 }
+</script>
+<script>
+/* Khi game có trên Google Play: đổi PLAY_LIVE thành true. */
+const PLAY_LIVE=false;
+if(PLAY_LIVE)for(const a of document.querySelectorAll(".gp")){a.href=a.dataset.play;a.classList.remove("soon");a.removeAttribute("aria-disabled");a.querySelector("small").textContent="Tải trên"}
 </script>
 </body>
 </html>
