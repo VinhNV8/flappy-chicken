@@ -46,6 +46,10 @@ a.gp[href]:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ol)}
 .meta{font-size:14px;margin:14px 0 0;color:#4a3a28}
 .phone{justify-self:center;width:min(100%,300px);border:10px solid var(--ol);border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;box-shadow:0 0 0 4px #fff6;background:#1a3816;align-self:end}
 .bamboo{position:absolute;inset:auto 0 0 0;height:60%;pointer-events:none;opacity:.9}
+.lang{position:absolute;top:14px;right:16px;z-index:3;display:flex;gap:4px;padding:4px;background:#fff9;border:2px solid var(--ol);border-radius:24px}
+.lang button{font:800 15px/1 "Baloo 2",sans-serif;min-width:44px;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:transparent;color:var(--ol);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ol);color:var(--gold)}
+.lang button:focus-visible{outline:3px solid var(--ol);outline-offset:2px}
 /* ---- Evolution ---- */
 .evo{background:var(--band);color:#fff6dc;padding:56px 0}
 .evo h2{font-size:clamp(32px,5vw,46px);color:var(--gold)}
@@ -96,6 +100,7 @@ footer a{color:#fff6dc}
 <body>
 
 <section class="hero">
+<div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" id="b-vi" aria-pressed="true">VI</button><button type="button" id="b-en" aria-pressed="false">EN</button></div>
 <svg class="bamboo" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
 <g fill="#4f9a2e" stroke="#163a12" stroke-width="3">
 <rect x="1150" y="20" width="38" height="400" rx="6"/><rect x="1112" y="120" width="22" height="300" rx="5" fill="#3d8424"/>
@@ -106,12 +111,12 @@ footer a{color:#fff6dc}
 <div class="wrap">
 <div>
 <h1 class="logo">Flappy<br>Chicken</h1>
-<p class="tag">Gà Hóa Phượng</p>
-<p class="lead">Chạm để vỗ cánh, lách qua lũy tre làng. Mỗi khe vượt qua, quả trứng lớn dần thành gà con, gà trống, Gà Lửa rồi hóa <b>Phượng Hoàng</b>. Còn cả làng thì cứ tìm cách phá bạn.</p>
+<p data-i="tag" class="tag">Gà Hóa Phượng</p>
+<p data-i="lead" class="lead">Chạm để vỗ cánh, lách qua lũy tre làng. Mỗi khe vượt qua, quả trứng lớn dần thành gà con, gà trống, Gà Lửa rồi hóa <b>Phượng Hoàng</b>. Còn cả làng thì cứ tìm cách phá bạn.</p>
 <div class="btns">
 <a class="dl" id="dl" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.apk">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
-Tải APK cho Android</a>
+<span data-i="dl1">Tải APK cho Android</span></a>
 <div class="stores">
 <a class="gp soon" aria-disabled="true">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>
@@ -121,55 +126,55 @@ Tải APK cho Android</a>
 <span><small>Sắp có trên</small>App Store</span></a>
 </div>
 </div>
-<p class="meta">Phiên bản 0.8.0 (thử nghiệm) · 56 MB · Android 7.0 trở lên</p>
+<p data-i="meta" class="meta">Phiên bản 0.8.0 (thử nghiệm) · 56 MB · Android 7.0 trở lên</p>
 </div>
-<div class="phone"><img src="assets/play.png" width="420" height="746" alt="Màn chơi: chú gà bay giữa các cây tre, điểm số ở trên cùng"></div>
+<div class="phone"><img data-i-alt="play_alt" src="assets/play.png" width="420" height="746" alt="Màn chơi: chú gà bay giữa các cây tre, điểm số ở trên cùng"></div>
 </div>
 </section>
 
 <section class="evo">
 <div class="wrap">
-<h2>Sáu lần lột xác</h2>
-<p class="sub">Điểm càng cao, chú gà càng lớn: to hơn nên khó lọt khe hơn, nhưng mỗi lần lớn lại có thêm một bài tủ.</p>
+<h2 data-i="evo_h">Sáu lần lột xác</h2>
+<p data-i="evo_p" class="sub">Điểm càng cao, chú gà càng lớn: to hơn nên khó lọt khe hơn, nhưng mỗi lần lớn lại có thêm một bài tủ.</p>
 <ol class="steps">
-<li style="background:#fbf3df"><i>0 điểm</i><b>Quả trứng</b><span>Nảy tưng tưng, rơi nhanh, khó điều khiển. Vỏ nứt dần khi sắp nở.</span></li>
-<li style="background:#fff3cf"><i>5 điểm</i><b>Gà con</b><span>Nhẹ và chậm, còn dính mảnh vỏ trên đầu. Dễ chơi nhất.</span></li>
-<li style="background:#cfeefc"><i>15 điểm</i><b>Gà choai</b><span>Bay nhanh hơn nhưng thỉnh thoảng vỗ cánh hụt.</span></li>
-<li style="background:#fde3a1"><i>30 điểm</i><b>Gà trống</b><span>Có nút <b style="display:inline;font:inherit;font-weight:600">GÁY</b>: một tiếng "Ò ó o" làm kẻ phá giật mình bỏ chạy.</span></li>
-<li style="background:#ffbf66"><i>50 điểm</i><b>Gà Lửa</b><span>Giáp lửa đốt cháy cây tre thay vì để bạn đâm vào.</span></li>
-<li style="background:#b9a3e8"><i>80 điểm</i><b>Phượng Hoàng</b><span>Bay lượn mượt mà dưới trời đêm, đuôi kéo vệt sáng.</span></li>
+<li style="background:#fbf3df"><i data-i="st0p">0 điểm</i><b data-i="st0n">Quả trứng</b><span data-i="st0s">Nảy tưng tưng, rơi nhanh, khó điều khiển. Vỏ nứt dần khi sắp nở.</span></li>
+<li style="background:#fff3cf"><i data-i="st1p">5 điểm</i><b data-i="st1n">Gà con</b><span data-i="st1s">Nhẹ và chậm, còn dính mảnh vỏ trên đầu. Dễ chơi nhất.</span></li>
+<li style="background:#cfeefc"><i data-i="st2p">15 điểm</i><b data-i="st2n">Gà choai</b><span data-i="st2s">Bay nhanh hơn nhưng thỉnh thoảng vỗ cánh hụt.</span></li>
+<li style="background:#fde3a1"><i data-i="st3p">30 điểm</i><b data-i="st3n">Gà trống</b><span data-i="st3s">Có nút <b style="display:inline;font:inherit;font-weight:600">GÁY</b>: một tiếng "Ò ó o" làm kẻ phá giật mình bỏ chạy.</span></li>
+<li style="background:#ffbf66"><i data-i="st4p">50 điểm</i><b data-i="st4n">Gà Lửa</b><span data-i="st4s">Giáp lửa đốt cháy cây tre thay vì để bạn đâm vào.</span></li>
+<li style="background:#b9a3e8"><i data-i="st5p">80 điểm</i><b data-i="st5n">Phượng Hoàng</b><span data-i="st5s">Bay lượn mượt mà dưới trời đêm, đuôi kéo vệt sáng.</span></li>
 </ol>
 </div>
 </section>
 
 <section class="events">
 <div class="wrap">
-<h2>Cả làng cùng phá game</h2>
-<p class="sub">Tám "sự cố" đậm chất làng quê xuất hiện bất ngờ. Mỗi trò đều có báo trước, và hầu hết đều sợ tiếng gà gáy.</p>
+<h2 data-i="ev_h">Cả làng cùng phá game</h2>
+<p data-i="ev_p" class="sub">Tám "sự cố" đậm chất làng quê xuất hiện bất ngờ. Mỗi trò đều có báo trước, và hầu hết đều sợ tiếng gà gáy.</p>
 <div class="rail" id="rail">
-<article class="ev"><img src="assets/khac.png" loading="lazy" width="420" height="746" alt="Người hô Khắc nhập làm các đốt tre nhập lại chặn khe"><div><h3>"Khắc nhập!"</h3><p>Anh Khoai hô thần chú cây tre trăm đốt, các đốt tre dính lại chặn kín khe bay.</p></div></article>
-<article class="ev"><img src="assets/kid.png" loading="lazy" width="420" height="746" alt="Thằng Tí cầm ná ngắm bắn chú gà"><div><h3>Thằng Tí bắn ná</h3><p>Tia laze đỏ ngắm theo bạn rồi "vút". Gáy một tiếng là thằng bé chạy mất dép.</p></div></article>
-<article class="ev"><img src="assets/hawk.png" loading="lazy" width="420" height="746" alt="Diều hâu lượn vòng chuẩn bị bổ nhào"><div><h3>Diều hâu</h3><p>Lượn vòng, khóa mục tiêu rồi bổ nhào. Né đúng lúc là thoát.</p></div></article>
-<article class="ev"><img src="assets/wind.png" loading="lazy" width="420" height="746" alt="Gió Lào thổi chú gà trôi ngang"><div><h3>Gió Lào</h3><p>Gió nóng thổi xuôi hoặc ngược, đẩy bạn trôi ngang và chao lên xuống.</p></div></article>
-<article class="ev"><img src="assets/rain.png" loading="lazy" width="420" height="746" alt="Mưa rào làm ướt lông gà"><div><h3>Mưa rào</h3><p>Sấm chớp kéo đến, lông ướt nặng trĩu, phải vỗ cánh nhiều hơn.</p></div></article>
-<article class="ev"><img src="assets/nom.png" loading="lazy" width="420" height="746" alt="Bà cụ tung nơm úp vào khe tre"><div><h3>Bà cụ úp nơm</h3><p>"Úp nơm bắt gà nè!" Chiếc nơm rơi xuống giữa khe tre thành vật cản.</p></div></article>
-<article class="ev"><img src="assets/trau.png" loading="lazy" width="420" height="746" alt="Trâu lao tới húc vào bụi tre"><div><h3>Trâu húc tre</h3><p>Trâu lao từ bờ ruộng húc vào bụi tre, khe tre rung lắc dữ dội.</p></div></article>
-<article class="ev"><img src="assets/dieu.png" loading="lazy" width="420" height="746" alt="Diều sáo với dây diều căng ngang trời"><div><h3>Diều sáo</h3><p>Tiếng sáo vi vu, sợi dây diều căng ngang trời. Vướng vào là xong.</p></div></article>
+<article class="ev"><img data-i-alt="ev_khac_alt" src="assets/khac.png" loading="lazy" width="420" height="746" alt="Người hô Khắc nhập làm các đốt tre nhập lại chặn khe"><div><h3 data-i="ev_khac_h">"Khắc nhập!"</h3><p data-i="ev_p0">Anh Khoai hô thần chú cây tre trăm đốt, các đốt tre dính lại chặn kín khe bay.</p></div></article>
+<article class="ev"><img data-i-alt="ev_kid_alt" src="assets/kid.png" loading="lazy" width="420" height="746" alt="Thằng Tí cầm ná ngắm bắn chú gà"><div><h3 data-i="ev_kid_h">Thằng Tí bắn ná</h3><p data-i="ev_p1">Tia laze đỏ ngắm theo bạn rồi "vút". Gáy một tiếng là thằng bé chạy mất dép.</p></div></article>
+<article class="ev"><img data-i-alt="ev_hawk_alt" src="assets/hawk.png" loading="lazy" width="420" height="746" alt="Diều hâu lượn vòng chuẩn bị bổ nhào"><div><h3 data-i="ev_hawk_h">Diều hâu</h3><p data-i="ev_p2">Lượn vòng, khóa mục tiêu rồi bổ nhào. Né đúng lúc là thoát.</p></div></article>
+<article class="ev"><img data-i-alt="ev_wind_alt" src="assets/wind.png" loading="lazy" width="420" height="746" alt="Gió Lào thổi chú gà trôi ngang"><div><h3 data-i="ev_wind_h">Gió Lào</h3><p data-i="ev_p3">Gió nóng thổi xuôi hoặc ngược, đẩy bạn trôi ngang và chao lên xuống.</p></div></article>
+<article class="ev"><img data-i-alt="ev_rain_alt" src="assets/rain.png" loading="lazy" width="420" height="746" alt="Mưa rào làm ướt lông gà"><div><h3 data-i="ev_rain_h">Mưa rào</h3><p data-i="ev_p4">Sấm chớp kéo đến, lông ướt nặng trĩu, phải vỗ cánh nhiều hơn.</p></div></article>
+<article class="ev"><img data-i-alt="ev_nom_alt" src="assets/nom.png" loading="lazy" width="420" height="746" alt="Bà cụ tung nơm úp vào khe tre"><div><h3 data-i="ev_nom_h">Bà cụ úp nơm</h3><p data-i="ev_p5">"Úp nơm bắt gà nè!" Chiếc nơm rơi xuống giữa khe tre thành vật cản.</p></div></article>
+<article class="ev"><img data-i-alt="ev_trau_alt" src="assets/trau.png" loading="lazy" width="420" height="746" alt="Trâu lao tới húc vào bụi tre"><div><h3 data-i="ev_trau_h">Trâu húc tre</h3><p data-i="ev_p6">Trâu lao từ bờ ruộng húc vào bụi tre, khe tre rung lắc dữ dội.</p></div></article>
+<article class="ev"><img data-i-alt="ev_dieu_alt" src="assets/dieu.png" loading="lazy" width="420" height="746" alt="Diều sáo với dây diều căng ngang trời"><div><h3 data-i="ev_dieu_h">Diều sáo</h3><p data-i="ev_p7">Tiếng sáo vi vu, sợi dây diều căng ngang trời. Vướng vào là xong.</p></div></article>
 </div>
-<div class="railnav"><button type="button" id="prev" aria-label="Trước">‹</button><button type="button" id="next" aria-label="Sau">›</button></div>
+<div class="railnav"><button data-i-label="prev" type="button" id="prev" aria-label="Trước">‹</button><button data-i-label="next" type="button" id="next" aria-label="Sau">›</button></div>
 </div>
 </section>
 
 <section class="boss">
 <div class="wrap">
 <div>
-<h2>Boss: Lão Phú Ông</h2>
-<p>Đến 40 điểm, Lão Phú Ông vác gậy ra đòi bắt gà. Hãy sống sót 20 giây trước những cú ném gậy và đòn sào. Lão sợ nhất tiếng gà gáy, và thắng xong bạn được thưởng 5 điểm cùng bộ lông đầy đủ.</p>
-<p>Thua cũng chẳng sao: mỗi ván được <b>hồi sinh</b> một lần, rồi bấm chia sẻ để khoe với bạn bè rằng mình bị trâu húc văng ở điểm bao nhiêu.</p>
+<h2 data-i="boss_h">Boss: Lão Phú Ông</h2>
+<p data-i="boss_p1">Đến 40 điểm, Lão Phú Ông vác gậy ra đòi bắt gà. Hãy sống sót 20 giây trước những cú ném gậy và đòn sào. Lão sợ nhất tiếng gà gáy, và thắng xong bạn được thưởng 5 điểm cùng bộ lông đầy đủ.</p>
+<p data-i="boss_p2">Thua cũng chẳng sao: mỗi ván được <b>hồi sinh</b> một lần, rồi bấm chia sẻ để khoe với bạn bè rằng mình bị trâu húc văng ở điểm bao nhiêu.</p>
 </div>
 <div class="shots">
-<img src="assets/boss.png" loading="lazy" width="420" height="746" alt="Lão Phú Ông ném gậy về phía chú gà">
-<img src="assets/phoenix.png" loading="lazy" width="420" height="746" alt="Phượng Hoàng bay dưới bầu trời đêm">
+<img data-i-alt="boss_alt" src="assets/boss.png" loading="lazy" width="420" height="746" alt="Lão Phú Ông ném gậy về phía chú gà">
+<img data-i-alt="phoenix_alt" src="assets/phoenix.png" loading="lazy" width="420" height="746" alt="Phượng Hoàng bay dưới bầu trời đêm">
 </div>
 </div>
 </section>
@@ -177,23 +182,23 @@ Tải APK cho Android</a>
 <section class="install" id="cai-dat">
 <div class="wrap">
 <div>
-<h2>Cài đặt trên Android</h2>
+<h2 data-i="in_h">Cài đặt trên Android</h2>
 <ol>
-<li>Bấm <b>Tải APK cho Android</b> trên điện thoại.</li>
-<li>Mở file <code>FlappyChicken.apk</code> vừa tải, trong thông báo hoặc mục Tệp đã tải xuống.</li>
-<li>Nếu máy hỏi, cho phép trình duyệt <b>cài ứng dụng không rõ nguồn gốc</b>, rồi bấm <b>Cài đặt</b>.</li>
-<li>Mở game và chạm để bay!</li>
+<li data-i="in_1">Bấm <b>Tải APK cho Android</b> trên điện thoại.</li>
+<li data-i="in_2">Mở file <code>FlappyChicken.apk</code> vừa tải, trong thông báo hoặc mục Tệp đã tải xuống.</li>
+<li data-i="in_3">Nếu máy hỏi, cho phép trình duyệt <b>cài ứng dụng không rõ nguồn gốc</b>, rồi bấm <b>Cài đặt</b>.</li>
+<li data-i="in_4">Mở game và chạm để bay!</li>
 </ol>
-<p class="note">Đây là bản thử nghiệm phát hành ngoài Google Play, nên Play Protect có thể cảnh báo. File được ký bằng khóa phát hành của game. Khi game có trên Google Play, bạn có thể phải gỡ bản này trước khi cài bản từ Play. Quảng cáo trong bản này đang ở chế độ thử của Google.</p>
-<p class="note">Kiểm tra file (SHA-256): <code>ac05b632ee7515501060f7ce823f3f047ef21599655ee54ee47199a87a348f95</code></p>
+<p data-i="note1" class="note">Đây là bản thử nghiệm phát hành ngoài Google Play, nên Play Protect có thể cảnh báo. File được ký bằng khóa phát hành của game. Khi game có trên Google Play, bạn có thể phải gỡ bản này trước khi cài bản từ Play. Quảng cáo trong bản này đang ở chế độ thử của Google.</p>
+<p data-i="note2" class="note">Kiểm tra file (SHA-256): <code>ac05b632ee7515501060f7ce823f3f047ef21599655ee54ee47199a87a348f95</code></p>
 </div>
 <div class="cta">
-<h3>Sẵn sàng hóa Phượng?</h3>
-<p>Miễn phí, không cần tài khoản, chơi được cả khi không có mạng.</p>
+<h3 data-i="cta_h">Sẵn sàng hóa Phượng?</h3>
+<p data-i="cta_p">Miễn phí, không cần tài khoản, chơi được cả khi không có mạng.</p>
 <div class="btns">
 <a class="dl" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.apk">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
-Tải APK</a>
+<span data-i="dl2">Tải APK</span></a>
 <div class="stores">
 <a class="gp soon" aria-disabled="true">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>
@@ -203,15 +208,15 @@ Tải APK</a>
 <span><small>Sắp có trên</small>App Store</span></a>
 </div>
 </div>
-<p style="margin:16px 0 0;font-size:14px">Các bản cũ và ghi chú thay đổi: <a style="color:#fff6dc" href="https://github.com/VinhNV8/flappy-chicken/releases">GitHub Releases</a></p>
+<p data-i="old" style="margin:16px 0 0;font-size:14px">Các bản cũ và ghi chú thay đổi: <a style="color:#fff6dc" href="https://github.com/VinhNV8/flappy-chicken/releases">GitHub Releases</a></p>
 </div>
 </div>
 </section>
 
 <footer>
 <div class="wrap">
-<span>© 2026 VinhNV8 · Flappy Chicken – Gà Hóa Phượng</span>
-<span><a href="privacy.html">Chính sách quyền riêng tư</a> · <a href="mailto:vinhnv.bg@gmail.com">vinhnv.bg@gmail.com</a></span>
+<span data-i="copy">© 2026 VinhNV8 · Flappy Chicken – Gà Hóa Phượng</span>
+<span><a data-i="privacy" href="privacy.html">Chính sách quyền riêng tư</a> · <a href="mailto:vinhnv.bg@gmail.com">vinhnv.bg@gmail.com</a></span>
 </div>
 </footer>
 
@@ -232,7 +237,118 @@ Tải APK</a>
 /* Khi game lên cửa hàng: dán link vào PLAY_URL (Google Play) hoặc APPSTORE_URL (App Store). Để trống = nút "Sắp có". */
 const PLAY_URL=""; // ví dụ: https://play.google.com/store/apps/details?id=com.flappychicken.game
 const APPSTORE_URL="";
-for(const [sel,url] of [[".gp:not(.as)",PLAY_URL],[".gp.as",APPSTORE_URL]])if(url)for(const a of document.querySelectorAll(sel)){a.href=url;a.classList.remove("soon");a.removeAttribute("aria-disabled");a.querySelector("small").textContent="Tải trên"}
+for(const [sel,url] of [[".gp:not(.as)",PLAY_URL],[".gp.as",APPSTORE_URL]])if(url)for(const a of document.querySelectorAll(sel)){a.href=url;a.classList.remove("soon");a.removeAttribute("aria-disabled")}
+
+/* Song ngữ: tiếng Việt nằm sẵn trong trang, tiếng Anh ở bảng EN. Lựa chọn lưu trong máy và trên địa chỉ (#en / #vi). */
+{
+  const EN = {
+  "tag": "From Egg to Phoenix",
+  "lead": "Tap to flap and slip through the village bamboo. With every gap you clear, the egg grows into a chick, a rooster, a Fire Chicken and finally a <b>Phoenix</b>. Meanwhile, the whole village is out to stop you.",
+  "meta": "Version 0.8.0 (beta) · 56 MB · Android 7.0 or later",
+  "evo_h": "Six transformations",
+  "evo_p": "The higher your score, the bigger the chicken: harder to squeeze through gaps, but every stage brings a new trick.",
+  "st0p": "0 points",
+  "st0n": "Egg",
+  "st0s": "Bounces around and falls fast, hard to control. The shell cracks as it gets ready to hatch.",
+  "st1p": "5 points",
+  "st1n": "Chick",
+  "st1s": "Light and slow, still wearing a bit of shell on its head. The easiest stage.",
+  "st2p": "15 points",
+  "st2n": "Young cockerel",
+  "st2s": "Flies faster but sometimes misses a flap.",
+  "st3p": "30 points",
+  "st3n": "Rooster",
+  "st3s": "Unlocks the <b style=\"display:inline;font:inherit;font-weight:600\">CROW</b> button: one loud \"cock-a-doodle-doo\" scares troublemakers away.",
+  "st4p": "50 points",
+  "st4n": "Fire Chicken",
+  "st4s": "Fire armour burns through bamboo instead of letting you crash into it.",
+  "st5p": "80 points",
+  "st5n": "Phoenix",
+  "st5s": "Glides smoothly under the night sky, leaving a trail of light.",
+  "ev_h": "The whole village plays dirty",
+  "ev_p": "Eight very rural \"incidents\" pop up out of nowhere. Each one is announced first, and most of them are scared of a rooster's crow.",
+  "ev_khac_alt": "A man shouts the spell and bamboo joints join up to block the gap",
+  "ev_khac_h": "\"Khắc nhập!\" (Join up!)",
+  "ev_kid_alt": "A boy aims his slingshot at the chicken",
+  "ev_kid_h": "Tí and his slingshot",
+  "ev_hawk_alt": "A hawk circling before it dives",
+  "ev_hawk_h": "Hawk",
+  "ev_wind_alt": "Hot wind blowing the chicken sideways",
+  "ev_wind_h": "Hot Lao wind",
+  "ev_rain_alt": "Heavy rain soaking the chicken's feathers",
+  "ev_rain_h": "Downpour",
+  "ev_nom_alt": "An old woman throws a bamboo trap basket into the gap",
+  "ev_nom_h": "Granny's chicken trap",
+  "ev_trau_alt": "A water buffalo charging into the bamboo",
+  "ev_trau_h": "Buffalo charge",
+  "ev_dieu_alt": "A flute kite with its string stretched across the sky",
+  "ev_dieu_h": "Flute kite",
+  "ev_p0": "Khoai chants the spell of the hundred-knot bamboo, and the bamboo joints snap together to seal the gap.",
+  "ev_p1": "A red laser locks onto you, then \"zing\". One crow and the kid runs off so fast he loses his sandals.",
+  "ev_p2": "Circles, locks on and dives. Dodge at the right moment to escape.",
+  "ev_p3": "A hot wind blows with you or against you, pushing you sideways and bobbing you up and down.",
+  "ev_p4": "Thunder rolls in and soaked feathers weigh you down, so you need to flap more.",
+  "ev_p5": "\"Gotcha, chicken!\" A bamboo trap basket drops into the gap and blocks your way.",
+  "ev_p6": "A water buffalo charges from the rice field into the bamboo, and the gaps shake violently.",
+  "ev_p7": "The kite's flute hums as its string stretches across the sky. Get tangled and it's game over.",
+  "prev": "Previous",
+  "next": "Next",
+  "boss_h": "Boss: the Old Landlord",
+  "boss_p1": "At 40 points, the Old Landlord grabs his stick and comes after the chicken. Survive 20 seconds of thrown sticks and pole swipes. He's most afraid of a rooster's crow, and beating him earns you 5 points plus a full set of feathers.",
+  "boss_p2": "Lost? No big deal: you can <b>revive</b> once per run, then hit share to show your friends the score you reached before a buffalo sent you flying.",
+  "boss_alt": "The Old Landlord throwing a stick at the chicken",
+  "phoenix_alt": "The Phoenix flying under the night sky",
+  "play_alt": "Gameplay: the chicken flying between bamboo stalks, score at the top",
+  "in_h": "Install on Android",
+  "in_1": "Tap <b>Download APK for Android</b> on your phone.",
+  "in_2": "Open the downloaded <code>FlappyChicken.apk</code> from the notification or your Downloads folder.",
+  "in_3": "If asked, allow your browser to <b>install unknown apps</b>, then tap <b>Install</b>.",
+  "in_4": "Open the game and tap to fly!",
+  "note1": "This is a beta released outside Google Play, so Play Protect may show a warning. The file is signed with the game's release key. Once the game is on Google Play, you may need to uninstall this version before installing the Play version. Ads in this version are Google test ads.",
+  "note2": "Verify the file (SHA-256): <code>ac05b632ee7515501060f7ce823f3f047ef21599655ee54ee47199a87a348f95</code>",
+  "cta_h": "Ready to become a Phoenix?",
+  "cta_p": "Free, no account needed, and playable offline.",
+  "old": "Older versions and release notes: <a style=\"color:#fff6dc\" href=\"https://github.com/VinhNV8/flappy-chicken/releases\">GitHub Releases</a>",
+  "privacy": "Privacy policy",
+  "copy": "© 2026 VinhNV8 · Flappy Chicken – From Egg to Phoenix",
+  "dl1": "Download APK for Android",
+  "dl2": "Download APK"
+  };
+  const VI = {};
+  const root = document.documentElement;
+  const bVi = document.getElementById('b-vi'), bEn = document.getElementById('b-en');
+  const each = (attr, fn) => document.querySelectorAll('[' + attr + ']').forEach(el => fn(el, el.getAttribute(attr)));
+  each('data-i', (el, k) => VI[k] = el.innerHTML);
+  each('data-i-alt', (el, k) => VI[k] = el.alt);
+  each('data-i-label', (el, k) => VI[k] = el.getAttribute('aria-label'));
+  function setLang(en, save) {
+    const D = en ? EN : VI;
+    each('data-i', (el, k) => el.innerHTML = D[k]);
+    each('data-i-alt', (el, k) => el.alt = D[k]);
+    each('data-i-label', (el, k) => el.setAttribute('aria-label', D[k]));
+    for (const s of document.querySelectorAll('.gp small')) {
+      const soon = s.closest('.gp').classList.contains('soon');
+      s.textContent = en ? (soon ? 'Coming soon on' : 'Get it on') : (soon ? 'Sắp có trên' : 'Tải trên');
+    }
+    for (const a of document.querySelectorAll('a[href^="privacy.html"]')) a.href = en ? 'privacy.html#en' : 'privacy.html';
+    root.lang = en ? 'en' : 'vi';
+    document.title = en ? 'Flappy Chicken – From Egg to Phoenix' : 'Flappy Chicken – Gà Hóa Phượng';
+    bVi.setAttribute('aria-pressed', String(!en));
+    bEn.setAttribute('aria-pressed', String(en));
+    if (save) { try { localStorage.setItem('lang', en ? 'en' : 'vi'); } catch (e) {} history.replaceState(null, '', en ? '#en' : '#vi'); }
+  }
+  bVi.addEventListener('click', () => setLang(false, true));
+  bEn.addEventListener('click', () => setLang(true, true));
+  function pick() {
+    const h = location.hash.slice(1);
+    if (h === 'en' || h === 'vi') return h === 'en';
+    let s = null; try { s = localStorage.getItem('lang'); } catch (e) {}
+    if (s) return s === 'en';
+    return !/^vi\b/i.test(navigator.language || 'vi');
+  }
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h === 'en' || h === 'vi') setLang(h === 'en', false); });
+  setLang(pick(), false);
+}
 </script>
 </body>
 </html>

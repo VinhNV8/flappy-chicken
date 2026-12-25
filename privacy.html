@@ -272,6 +272,7 @@ footer p{max-width:1100px;margin:auto;padding:22px 20px}
     root.lang = en ? 'en' : 'vi';
     bVi.setAttribute('aria-pressed', String(!en));
     bEn.setAttribute('aria-pressed', String(en));
+    const home = document.querySelector('a.home'); if (home) home.href = en ? './#en' : './#vi';
     document.title = en ? 'Privacy policy – Flappy Chicken' : 'Chính sách quyền riêng tư – Flappy Chicken';
   }
   function fromHash() {
