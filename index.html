@@ -4,10 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flappy Chicken – Gà Hóa Phượng</title>
-<meta http-equiv="refresh" content="0; url=privacy.html">
-<link rel="canonical" href="privacy.html">
+<meta name="description" content="Game chạm-để-bay bối cảnh làng quê Việt Nam: từ quả trứng tiến hóa thành Phượng Hoàng, vượt lũy tre và né 8 trò phá game. Tải APK cho Android.">
+<meta property="og:title" content="Flappy Chicken – Gà Hóa Phượng">
+<meta property="og:description" content="Từ quả trứng hóa Phượng Hoàng giữa lũy tre làng. Tải APK cho Android.">
+<meta property="og:image" content="https://vinhnv8.github.io/flappy-chicken/assets/menu.png">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#14130f);--ink:light-dark(#2b1d12,#f3ead8);--soft:light-dark(#6b5a49,#b9ab95);
+--band:#1f4d1a;--band2:#2c7a1f;--gold:#ffd83a;--ol:#2b1d12;--line:light-dark(#eadfc9,#3a352b);--card:light-dark(#fff,#1d1b16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:light-dark(#1f6b14,#9fdc7a);text-underline-offset:3px}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+/* ---- Hero ---- */
+.hero{background:linear-gradient(#86d3f2,#fdeec0 70%);color:var(--ol);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:0;position:relative;z-index:1}
+.logo{font:800 clamp(52px,9vw,96px)/.9 "Baloo 2",sans-serif;color:var(--gold);-webkit-text-stroke:3px var(--ol);paint-order:stroke fill;text-shadow:0 6px 0 var(--ol);margin:0}
+.tag{font:800 clamp(24px,3.4vw,34px)/1.1 "Baloo 2",sans-serif;color:#fff;-webkit-text-stroke:2px var(--ol);paint-order:stroke fill;margin:14px 0 14px}
+.lead{font-size:18px;max-width:46ch;margin:0 0 24px}
+.dl{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--ol);font:800 22px/1 "Baloo 2",sans-serif;padding:16px 26px;border:3px solid var(--ol);border-radius:18px;box-shadow:0 5px 0 var(--ol);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.dl:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ol)}
+.dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dl svg{width:26px;height:26px}
+.meta{font-size:14px;margin:14px 0 0;color:#4a3a28}
+.phone{justify-self:center;width:min(100%,300px);border:10px solid var(--ol);border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;box-shadow:0 0 0 4px #fff6;background:#1a3816;align-self:end}
+.bamboo{position:absolute;inset:auto 0 0 0;height:60%;pointer-events:none;opacity:.9}
+/* ---- Evolution ---- */
+.evo{background:var(--band);color:#fff6dc;padding:56px 0}
+.evo h2{font-size:clamp(32px,5vw,46px);color:var(--gold)}
+.evo p.sub{margin:8px 0 28px;max-width:60ch;color:#d9e8cf}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.steps li{border-radius:16px;padding:14px 12px 16px;color:var(--ol);border:3px solid var(--ol);position:relative}
+.steps b{display:block;font:800 21px/1.05 "Baloo 2",sans-serif}
+.steps span{font-size:13.5px;line-height:1.4;display:block;margin-top:6px}
+.steps i{font-style:normal;font:600 12px "Be Vietnam Pro";opacity:.75}
+/* ---- Events ---- */
+.events{padding:56px 0 20px}
+.events h2,.boss h2,.install h2{font-size:clamp(30px,4.6vw,44px)}
+.events p.sub{margin:8px 0 22px;color:var(--soft);max-width:62ch}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px}
+.ev{flex:0 0 min(78vw,250px);scroll-snap-align:start;background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.ev img{aspect-ratio:420/560;object-fit:cover;object-position:top;width:100%}
+.ev div{padding:12px 14px 16px}
+.ev h3{font-size:22px}
+.ev p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--soft)}
+.railnav{display:flex;gap:10px;justify-content:flex-end}
+.railnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.railnav button:focus-visible{outline:3px solid var(--gold)}
+/* ---- Boss ---- */
+.boss{background:#e2503a;color:#fff;padding:56px 0;margin-top:36px}
+.boss .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.boss h2{color:var(--gold);-webkit-text-stroke:2px var(--ol);paint-order:stroke fill}
+.boss p{font-size:17px;max-width:52ch}
+.boss .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.boss img{border:4px solid var(--ol);border-radius:18px}
+/* ---- Install ---- */
+.install{padding:56px 0}
+.install .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.install ol{padding-left:22px;margin:16px 0}
+.install li{margin:8px 0}
+.note{border-inline-start:4px solid var(--gold);padding:4px 0 4px 14px;color:var(--soft);font-size:15px}
+code{font-size:13px;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);padding:1px 5px;border-radius:5px}
+.cta{background:var(--band2);color:#fff;border-radius:24px;padding:28px;align-self:start}
+.cta h3{font-size:30px;color:var(--gold)}
+.cta p{margin:10px 0 18px}
+footer{background:var(--band);color:#cfe3c4;font-size:14px}
+footer .wrap{padding:24px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:#fff6dc}
+@media(max-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap,.boss .wrap,.install .wrap{grid-template-columns:1fr}.phone{width:min(78%,280px)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.dl{transition:none}.rail{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<p><a href="privacy.html">Chính sách quyền riêng tư / Privacy policy</a></p>
+
+<section class="hero">
+<svg class="bamboo" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+<g fill="#4f9a2e" stroke="#163a12" stroke-width="3">
+<rect x="1150" y="20" width="38" height="400" rx="6"/><rect x="1112" y="120" width="22" height="300" rx="5" fill="#3d8424"/>
+</g>
+<path d="M1150 120h38M1150 240h38M1112 220h22M1112 320h22" stroke="#163a12" stroke-width="3"/>
+<rect x="0" y="372" width="1200" height="40" fill="#6a4a2a"/><rect x="0" y="384" width="1200" height="30" fill="#4f9a2e"/>
+</svg>
+<div class="wrap">
+<div>
+<h1 class="logo">Flappy<br>Chicken</h1>
+<p class="tag">Gà Hóa Phượng</p>
+<p class="lead">Chạm để vỗ cánh, lách qua lũy tre làng. Mỗi khe vượt qua, quả trứng lớn dần thành gà con, gà trống, Gà Lửa rồi hóa <b>Phượng Hoàng</b>. Còn cả làng thì cứ tìm cách phá bạn.</p>
+<a class="dl" id="dl" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.apk">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+Tải APK cho Android</a>
+<p class="meta">Phiên bản 0.8.0 (thử nghiệm) · 56 MB · Android 7.0 trở lên · iOS sắp có</p>
+</div>
+<div class="phone"><img src="assets/play.png" width="420" height="746" alt="Màn chơi: chú gà bay giữa các cây tre, điểm số ở trên cùng"></div>
+</div>
+</section>
+
+<section class="evo">
+<div class="wrap">
+<h2>Sáu lần lột xác</h2>
+<p class="sub">Điểm càng cao, chú gà càng lớn: to hơn nên khó lọt khe hơn, nhưng mỗi lần lớn lại có thêm một bài tủ.</p>
+<ol class="steps">
+<li style="background:#fbf3df"><i>0 điểm</i><b>Quả trứng</b><span>Nảy tưng tưng, rơi nhanh, khó điều khiển. Vỏ nứt dần khi sắp nở.</span></li>
+<li style="background:#fff3cf"><i>5 điểm</i><b>Gà con</b><span>Nhẹ và chậm, còn dính mảnh vỏ trên đầu. Dễ chơi nhất.</span></li>
+<li style="background:#cfeefc"><i>15 điểm</i><b>Gà choai</b><span>Bay nhanh hơn nhưng thỉnh thoảng vỗ cánh hụt.</span></li>
+<li style="background:#fde3a1"><i>30 điểm</i><b>Gà trống</b><span>Có nút <b style="display:inline;font:inherit;font-weight:600">GÁY</b>: một tiếng "Ò ó o" làm kẻ phá giật mình bỏ chạy.</span></li>
+<li style="background:#ffbf66"><i>50 điểm</i><b>Gà Lửa</b><span>Giáp lửa đốt cháy cây tre thay vì để bạn đâm vào.</span></li>
+<li style="background:#b9a3e8"><i>80 điểm</i><b>Phượng Hoàng</b><span>Bay lượn mượt mà dưới trời đêm, đuôi kéo vệt sáng.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="events">
+<div class="wrap">
+<h2>Cả làng cùng phá game</h2>
+<p class="sub">Tám "sự cố" đậm chất làng quê xuất hiện bất ngờ. Mỗi trò đều có báo trước, và hầu hết đều sợ tiếng gà gáy.</p>
+<div class="rail" id="rail">
+<article class="ev"><img src="assets/khac.png" loading="lazy" width="420" height="746" alt="Người hô Khắc nhập làm các đốt tre nhập lại chặn khe"><div><h3>"Khắc nhập!"</h3><p>Anh Khoai hô thần chú cây tre trăm đốt, các đốt tre dính lại chặn kín khe bay.</p></div></article>
+<article class="ev"><img src="assets/kid.png" loading="lazy" width="420" height="746" alt="Thằng Tí cầm ná ngắm bắn chú gà"><div><h3>Thằng Tí bắn ná</h3><p>Tia laze đỏ ngắm theo bạn rồi "vút". Gáy một tiếng là thằng bé chạy mất dép.</p></div></article>
+<article class="ev"><img src="assets/hawk.png" loading="lazy" width="420" height="746" alt="Diều hâu lượn vòng chuẩn bị bổ nhào"><div><h3>Diều hâu</h3><p>Lượn vòng, khóa mục tiêu rồi bổ nhào. Né đúng lúc là thoát.</p></div></article>
+<article class="ev"><img src="assets/wind.png" loading="lazy" width="420" height="746" alt="Gió Lào thổi chú gà trôi ngang"><div><h3>Gió Lào</h3><p>Gió nóng thổi xuôi hoặc ngược, đẩy bạn trôi ngang và chao lên xuống.</p></div></article>
+<article class="ev"><img src="assets/rain.png" loading="lazy" width="420" height="746" alt="Mưa rào làm ướt lông gà"><div><h3>Mưa rào</h3><p>Sấm chớp kéo đến, lông ướt nặng trĩu, phải vỗ cánh nhiều hơn.</p></div></article>
+<article class="ev"><img src="assets/nom.png" loading="lazy" width="420" height="746" alt="Bà cụ tung nơm úp vào khe tre"><div><h3>Bà cụ úp nơm</h3><p>"Úp nơm bắt gà nè!" Chiếc nơm rơi xuống giữa khe tre thành vật cản.</p></div></article>
+<article class="ev"><img src="assets/trau.png" loading="lazy" width="420" height="746" alt="Trâu lao tới húc vào bụi tre"><div><h3>Trâu húc tre</h3><p>Trâu lao từ bờ ruộng húc vào bụi tre, khe tre rung lắc dữ dội.</p></div></article>
+<article class="ev"><img src="assets/dieu.png" loading="lazy" width="420" height="746" alt="Diều sáo với dây diều căng ngang trời"><div><h3>Diều sáo</h3><p>Tiếng sáo vi vu, sợi dây diều căng ngang trời. Vướng vào là xong.</p></div></article>
+</div>
+<div class="railnav"><button type="button" id="prev" aria-label="Trước">‹</button><button type="button" id="next" aria-label="Sau">›</button></div>
+</div>
+</section>
+
+<section class="boss">
+<div class="wrap">
+<div>
+<h2>Boss: Lão Phú Ông</h2>
+<p>Đến 40 điểm, Lão Phú Ông vác gậy ra đòi bắt gà. Hãy sống sót 20 giây trước những cú ném gậy và đòn sào. Lão sợ nhất tiếng gà gáy, và thắng xong bạn được thưởng 5 điểm cùng bộ lông đầy đủ.</p>
+<p>Thua cũng chẳng sao: mỗi ván được <b>hồi sinh</b> một lần, rồi bấm chia sẻ để khoe với bạn bè rằng mình bị trâu húc văng ở điểm bao nhiêu.</p>
+</div>
+<div class="shots">
+<img src="assets/boss.png" loading="lazy" width="420" height="746" alt="Lão Phú Ông ném gậy về phía chú gà">
+<img src="assets/phoenix.png" loading="lazy" width="420" height="746" alt="Phượng Hoàng bay dưới bầu trời đêm">
+</div>
+</div>
+</section>
+
+<section class="install" id="cai-dat">
+<div class="wrap">
+<div>
+<h2>Cài đặt trên Android</h2>
+<ol>
+<li>Bấm <b>Tải APK cho Android</b> trên điện thoại.</li>
+<li>Mở file <code>FlappyChicken.apk</code> vừa tải, trong thông báo hoặc mục Tệp đã tải xuống.</li>
+<li>Nếu máy hỏi, cho phép trình duyệt <b>cài ứng dụng không rõ nguồn gốc</b>, rồi bấm <b>Cài đặt</b>.</li>
+<li>Mở game và chạm để bay!</li>
+</ol>
+<p class="note">Đây là bản thử nghiệm phát hành ngoài Google Play, nên Play Protect có thể cảnh báo. File được ký bằng khóa phát hành của game. Khi game có trên Google Play, bạn có thể phải gỡ bản này trước khi cài bản từ Play. Quảng cáo trong bản này đang ở chế độ thử của Google.</p>
+<p class="note">Kiểm tra file (SHA-256): <code>ac05b632ee7515501060f7ce823f3f047ef21599655ee54ee47199a87a348f95</code></p>
+</div>
+<div class="cta">
+<h3>Sẵn sàng hóa Phượng?</h3>
+<p>Miễn phí, không cần tài khoản, chơi được cả khi không có mạng.</p>
+<a class="dl" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.apk">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+Tải APK</a>
+<p style="margin:16px 0 0;font-size:14px">Các bản cũ và ghi chú thay đổi: <a style="color:#fff6dc" href="https://github.com/VinhNV8/flappy-chicken/releases">GitHub Releases</a></p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<span>© 2026 VinhNV8 · Flappy Chicken – Gà Hóa Phượng</span>
+<span><a href="privacy.html">Chính sách quyền riêng tư</a> · <a href="mailto:vinhnv.bg@gmail.com">vinhnv.bg@gmail.com</a></span>
+</div>
+</footer>
+
+<script>
+{
+  const rail = document.getElementById('rail');
+  const step = () => (rail.querySelector('.ev')?.offsetWidth || 250) + 16;
+  document.getElementById('prev').addEventListener('click', () => rail.scrollBy({left: -step(), behavior: 'smooth'}));
+  document.getElementById('next').addEventListener('click', () => rail.scrollBy({left: step(), behavior: 'smooth'}));
+  rail.tabIndex = 0;
+  rail.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); rail.scrollBy({left: step(), behavior: 'smooth'}); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); rail.scrollBy({left: -step(), behavior: 'smooth'}); }
+  });
+}
+</script>
 </body>
 </html>
