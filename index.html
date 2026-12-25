@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flappy Chicken – Gà Hóa Phượng</title>
-<meta name="description" content="Game chạm-để-bay bối cảnh làng quê Việt Nam: từ quả trứng tiến hóa thành Phượng Hoàng, vượt lũy tre và né 8 trò phá game. Tải APK cho Android.">
+<meta name="description" content="Game chạm-để-bay bối cảnh làng quê Việt Nam: từ quả trứng tiến hóa thành Phượng Hoàng, vượt lũy tre và né 8 trò phá game. Tải cho Android và iPhone.">
 <meta property="og:title" content="Flappy Chicken – Gà Hóa Phượng">
-<meta property="og:description" content="Từ quả trứng hóa Phượng Hoàng giữa lũy tre làng. Tải APK cho Android.">
+<meta property="og:description" content="Từ quả trứng hóa Phượng Hoàng giữa lũy tre làng. Tải cho Android và iPhone.">
 <meta property="og:image" content="https://vinhnv8.github.io/flappy-chicken/assets/menu.png">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,6 +32,9 @@ h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.05;margin:0}
 .dl:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ol)}
 .dl:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .dl svg{width:26px;height:26px}
+.dlrow{display:flex;flex-wrap:wrap;gap:14px}
+.cta .dlrow{justify-content:center}
+.dl.ios{background:#fff}
 .btns{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .stores{display:flex;flex-wrap:wrap;gap:14px}
 .cta .btns{align-items:center}.cta .stores{justify-content:center}
@@ -114,9 +117,14 @@ footer a{color:#fff6dc}
 <p data-i="tag" class="tag">Gà Hóa Phượng</p>
 <p data-i="lead" class="lead">Chạm để vỗ cánh, lách qua lũy tre làng. Mỗi khe vượt qua, quả trứng lớn dần thành gà con, gà trống, Gà Lửa rồi hóa <b>Phượng Hoàng</b>. Còn cả làng thì cứ tìm cách phá bạn.</p>
 <div class="btns">
+<div class="dlrow">
 <a class="dl" id="dl" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.apk">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
 <span data-i="dl1">Tải APK cho Android</span></a>
+<a class="dl ios" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.ipa">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7M9.5 11.5 12 14l2.5-2.5M10.5 18.5h3"/></svg>
+<span data-i="dl3">Tải cho iPhone (.ipa)</span></a>
+</div>
 <div class="stores">
 <a class="gp soon" aria-disabled="true">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>
@@ -126,7 +134,7 @@ footer a{color:#fff6dc}
 <span><small>Sắp có trên</small>App Store</span></a>
 </div>
 </div>
-<p data-i="meta" class="meta">Phiên bản 0.9.0 (thử nghiệm) · 56 MB · Android 7.0 trở lên · Tiếng Việt &amp; English</p>
+<p data-i="meta" class="meta">Phiên bản 0.9.0 (thử nghiệm) · Android 7.0+ (56 MB) · iPhone iOS 15+ (27 MB, <a href="#cai-dat-ios" style="color:inherit">cài qua máy tính</a>) · Tiếng Việt &amp; English</p>
 </div>
 <div class="phone"><img data-i-alt="play_alt" src="assets/play.png" width="420" height="746" alt="Màn chơi: chú gà bay giữa các cây tre, điểm số ở trên cùng"></div>
 </div>
@@ -191,14 +199,28 @@ footer a{color:#fff6dc}
 </ol>
 <p data-i="note1" class="note">Đây là bản thử nghiệm phát hành ngoài Google Play, nên Play Protect có thể cảnh báo. File được ký bằng khóa phát hành của game. Khi game có trên Google Play, bạn có thể phải gỡ bản này trước khi cài bản từ Play. Quảng cáo trong bản này đang ở chế độ thử của Google.</p>
 <p data-i="note2" class="note">Kiểm tra file (SHA-256): <code>ecbb748d4077ab725ce7c544b97fb9d7cac4d23769efe8e6a61fe4ff279e9762</code></p>
+<h2 data-i="ios_h" id="cai-dat-ios" style="margin-top:36px">Cài đặt trên iPhone</h2>
+<p data-i="ios_p">Game chưa có trên App Store. Không cài được file <code>.ipa</code> bằng cách bấm trực tiếp trên iPhone, mà phải dùng một máy tính Windows hoặc Mac:</p>
+<ol>
+<li data-i="ios_1">Tải file <code>FlappyChicken.ipa</code> về máy tính.</li>
+<li data-i="ios_2">Cài <a href="https://sideloadly.io/" style="color:inherit">Sideloadly</a> (trên Windows cần thêm iTunes), rồi cắm iPhone vào máy tính bằng cáp.</li>
+<li data-i="ios_3">Kéo file <code>.ipa</code> vào Sideloadly, nhập Apple ID của bạn, rồi bấm <b>Start</b>.</li>
+<li data-i="ios_4">Trên iPhone, vào <b>Cài đặt › Cài đặt chung › Quản lý VPN &amp; thiết bị</b> để tin cậy Apple ID vừa dùng. Từ iOS 16 trở lên, còn phải bật <b>Chế độ nhà phát triển</b> trong <b>Cài đặt › Quyền riêng tư &amp; bảo mật</b>.</li>
+</ol>
+<p data-i="ios_note" class="note">File chưa được ký sẵn: Sideloadly sẽ ký nó bằng Apple ID của bạn. Nếu dùng Apple ID miễn phí, game sẽ không mở được sau 7 ngày, khi đó cài lại bằng Sideloadly. Cần iOS 15 trở lên. Quảng cáo trong bản này đang ở chế độ thử của Google. SHA-256: <code>b5200a3ed075d8d466c1148064a58ca010fd9b9b8a4780f6c8a18a0bcf3e3392</code></p>
 </div>
 <div class="cta">
 <h3 data-i="cta_h">Sẵn sàng hóa Phượng?</h3>
 <p data-i="cta_p">Miễn phí, không cần tài khoản, chơi được cả khi không có mạng.</p>
 <div class="btns">
+<div class="dlrow">
 <a class="dl" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.apk">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
 <span data-i="dl2">Tải APK</span></a>
+<a class="dl ios" href="https://github.com/VinhNV8/flappy-chicken/releases/latest/download/FlappyChicken.ipa">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7v7M9.5 11.5 12 14l2.5-2.5M10.5 18.5h3"/></svg>
+<span data-i="dl4">Tải IPA</span></a>
+</div>
 <div class="stores">
 <a class="gp soon" aria-disabled="true">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="currentColor"/></svg>
@@ -244,7 +266,7 @@ for(const [sel,url] of [[".gp:not(.as)",PLAY_URL],[".gp.as",APPSTORE_URL]])if(ur
   const EN = {
   "tag": "From Egg to Phoenix",
   "lead": "Tap to flap and slip through the village bamboo. With every gap you clear, the egg grows into a chick, a rooster, a Fire Chicken and finally a <b>Phoenix</b>. Meanwhile, the whole village is out to stop you.",
-  "meta": "Version 0.9.0 (beta) · 56 MB · Android 7.0 or later · Vietnamese &amp; English",
+  "meta": "Version 0.9.0 (beta) · Android 7.0+ (56 MB) · iPhone iOS 15+ (27 MB, <a href=\"#cai-dat-ios\" style=\"color:inherit\">install from a computer</a>) · Vietnamese &amp; English",
   "evo_h": "Six transformations",
   "evo_p": "The higher your score, the bigger the chicken: harder to squeeze through gaps, but every stage brings a new trick.",
   "st0p": "0 points",
@@ -312,7 +334,16 @@ for(const [sel,url] of [[".gp:not(.as)",PLAY_URL],[".gp.as",APPSTORE_URL]])if(ur
   "privacy": "Privacy policy",
   "copy": "© 2026 VinhNV8 · Flappy Chicken – From Egg to Phoenix",
   "dl1": "Download APK for Android",
-  "dl2": "Download APK"
+  "dl2": "Download APK",
+  "dl3": "Download for iPhone (.ipa)",
+  "dl4": "Download IPA",
+  "ios_h": "Install on iPhone",
+  "ios_p": "The game isn't on the App Store yet. You can't install an <code>.ipa</code> file by tapping it on your iPhone; you need a Windows or Mac computer:",
+  "ios_1": "Download <code>FlappyChicken.ipa</code> to your computer.",
+  "ios_2": "Install <a href=\"https://sideloadly.io/\" style=\"color:inherit\">Sideloadly</a> (Windows also needs iTunes), then connect your iPhone with a cable.",
+  "ios_3": "Drag the <code>.ipa</code> file into Sideloadly, enter your Apple ID, then click <b>Start</b>.",
+  "ios_4": "On your iPhone, go to <b>Settings › General › VPN &amp; Device Management</b> and trust the Apple ID you used. On iOS 16 or later, also turn on <b>Developer Mode</b> in <b>Settings › Privacy &amp; Security</b>.",
+  "ios_note": "The file isn't pre-signed: Sideloadly signs it with your Apple ID. With a free Apple ID, the game stops opening after 7 days; just reinstall it with Sideloadly. Requires iOS 15 or later. Ads in this version are Google test ads. SHA-256: <code>b5200a3ed075d8d466c1148064a58ca010fd9b9b8a4780f6c8a18a0bcf3e3392</code>"
   };
   const VI = {};
   const root = document.documentElement;
