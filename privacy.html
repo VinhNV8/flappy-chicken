@@ -20,6 +20,7 @@ a{color:light-dark(#1f6b14,#9fdc7a);text-underline-offset:3px}
 code{overflow-wrap:anywhere}
 header{background:var(--band);color:#fff6dc;position:relative;overflow:hidden}
 .hero{max-width:1100px;margin:auto;padding:40px 20px 36px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.home{display:inline-flex;align-items:center;min-height:44px;margin-bottom:6px;color:#fff6dc;font-weight:600;text-decoration:none}.home:hover{text-decoration:underline}.home:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .lang{display:flex;gap:8px;margin-bottom:22px}
 .lang button{font:600 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid #fff6dc66;background:transparent;color:#fff6dc;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b1d12}
@@ -57,6 +58,7 @@ footer p{max-width:1100px;margin:auto;padding:22px 20px}
 <header>
 <div class="hero">
 <div>
+<a class="home" href="./"><span lang="vi">← Trang chủ game</span><span lang="en">← Game home</span></a>
 <div class="lang" role="group" aria-label="Ngôn ngữ / Language">
 <button id="b-vi" type="button" aria-pressed="true">Tiếng Việt</button>
 <button id="b-en" type="button" aria-pressed="false">English</button>
