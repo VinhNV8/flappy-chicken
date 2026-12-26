@@ -82,6 +82,17 @@ a.gp[href]:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ol)}
 .boss p{font-size:17px;max-width:52ch}
 .boss .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .boss img{border:4px solid var(--ol);border-radius:18px}
+/* ---- iPhone ---- */
+.ios{background:linear-gradient(#cfeefc,#fdeec0);color:var(--ol);padding:56px 0}
+.ios h2{font-size:clamp(30px,4.6vw,44px)}
+.ios p.sub{margin:8px 0 26px;max-width:62ch}
+.ios p.sub a{color:inherit;font-weight:600}
+.iphones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,36px);max-width:860px}
+.iphones li{margin:0}
+.ip{position:relative;background:#111;border:3px solid var(--ol);border-radius:clamp(26px,5vw,46px);padding:clamp(6px,1.1vw,10px);box-shadow:0 6px 0 var(--ol)}
+.ip img{display:block;width:100%;height:auto;border-radius:clamp(20px,4vw,37px)}
+.ip::after{content:"";position:absolute;top:clamp(12px,2vw,20px);left:50%;transform:translateX(-50%);width:30%;height:clamp(9px,1.6vw,17px);background:#111;border-radius:99px}
+.iphones figcaption{text-align:center;font:800 18px/1.2 "Baloo 2",sans-serif;margin-top:12px}
 /* ---- Install ---- */
 .install{padding:56px 0}
 .install .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
@@ -187,6 +198,18 @@ footer a{color:#fff6dc}
 </div>
 </section>
 
+<section class="ios">
+<div class="wrap">
+<h2 data-i="ip_h">Trên iPhone</h2>
+<p data-i="ip_p" class="sub">Game phủ kín màn hình dài của iPhone: trời và ruộng kéo dài thêm, không có viền đen. Ảnh được xuất từ game ở khổ màn hình iPhone 6.1 inch. <a href="#cai-dat-ios">Cách cài trên iPhone</a></p>
+<ul class="iphones">
+<li><figure style="margin:0"><div class="ip"><img data-i-alt="ip1_alt" src="assets/ios-menu.webp" loading="lazy" width="540" height="1171" alt="Màn hình chính trên iPhone: logo Flappy Chicken và quả trứng"></div><figcaption data-i="ip1">Màn hình chính</figcaption></figure></li>
+<li><figure style="margin:0"><div class="ip"><img data-i-alt="ip2_alt" src="assets/ios-kid.webp" loading="lazy" width="540" height="1171" alt="Thằng Tí cầm ná ngắm bắn chú gà trống trên iPhone"></div><figcaption data-i="ip2">Thằng Tí bắn ná</figcaption></figure></li>
+<li><figure style="margin:0"><div class="ip"><img data-i-alt="ip3_alt" src="assets/ios-rain.webp" loading="lazy" width="540" height="1171" alt="Mưa rào và mây đen phủ kín bầu trời trên iPhone"></div><figcaption data-i="ip3">Mưa rào</figcaption></figure></li>
+</ul>
+</div>
+</section>
+
 <section class="install" id="cai-dat">
 <div class="wrap">
 <div>
@@ -207,7 +230,7 @@ footer a{color:#fff6dc}
 <li data-i="ios_3">Kéo file <code>.ipa</code> vào Sideloadly, nhập Apple ID của bạn, rồi bấm <b>Start</b>.</li>
 <li data-i="ios_4">Trên iPhone, vào <b>Cài đặt › Cài đặt chung › Quản lý VPN &amp; thiết bị</b> để tin cậy Apple ID vừa dùng. Từ iOS 16 trở lên, còn phải bật <b>Chế độ nhà phát triển</b> trong <b>Cài đặt › Quyền riêng tư &amp; bảo mật</b>.</li>
 </ol>
-<p data-i="ios_note" class="note">File chưa được ký sẵn: Sideloadly sẽ ký nó bằng Apple ID của bạn. Nếu dùng Apple ID miễn phí, game sẽ không mở được sau 7 ngày, khi đó cài lại bằng Sideloadly. Cần iOS 15 trở lên. Quảng cáo trong bản này đang ở chế độ thử của Google. SHA-256: <code>b5200a3ed075d8d466c1148064a58ca010fd9b9b8a4780f6c8a18a0bcf3e3392</code></p>
+<p data-i="ios_note" class="note">File chưa được ký sẵn: Sideloadly sẽ ký nó bằng Apple ID của bạn. Nếu dùng Apple ID miễn phí, game sẽ không mở được sau 7 ngày, khi đó cài lại bằng Sideloadly. Cần iOS 15 trở lên. Quảng cáo trong bản này đang ở chế độ thử của Google. SHA-256: <code>f224ffbf4f7f3604c12d9ad17f3e4eb3a5e4f555b6f2ad32f7e2a832105a14d3</code></p>
 </div>
 <div class="cta">
 <h3 data-i="cta_h">Sẵn sàng hóa Phượng?</h3>
@@ -337,13 +360,21 @@ for(const [sel,url] of [[".gp:not(.as)",PLAY_URL],[".gp.as",APPSTORE_URL]])if(ur
   "dl2": "Download APK",
   "dl3": "Download for iPhone (.ipa)",
   "dl4": "Download IPA",
+  "ip_h": "On iPhone",
+  "ip_p": "The game fills the iPhone's tall screen: the sky and fields stretch to fit, with no black bars. Images exported from the game at a 6.1-inch iPhone screen size. <a href=\"#cai-dat-ios\">How to install on iPhone</a>",
+  "ip1": "Home screen",
+  "ip2": "The slingshot kid",
+  "ip3": "Rain shower",
+  "ip1_alt": "iPhone home screen: the Flappy Chicken logo and an egg",
+  "ip2_alt": "Tí aiming his slingshot at the rooster on iPhone",
+  "ip3_alt": "A rain shower with dark clouds covering the sky on iPhone",
   "ios_h": "Install on iPhone",
   "ios_p": "The game isn't on the App Store yet. You can't install an <code>.ipa</code> file by tapping it on your iPhone; you need a Windows or Mac computer:",
   "ios_1": "Download <code>FlappyChicken.ipa</code> to your computer.",
   "ios_2": "Install <a href=\"https://sideloadly.io/\" style=\"color:inherit\">Sideloadly</a> (Windows also needs iTunes), then connect your iPhone with a cable.",
   "ios_3": "Drag the <code>.ipa</code> file into Sideloadly, enter your Apple ID, then click <b>Start</b>.",
   "ios_4": "On your iPhone, go to <b>Settings › General › VPN &amp; Device Management</b> and trust the Apple ID you used. On iOS 16 or later, also turn on <b>Developer Mode</b> in <b>Settings › Privacy &amp; Security</b>.",
-  "ios_note": "The file isn't pre-signed: Sideloadly signs it with your Apple ID. With a free Apple ID, the game stops opening after 7 days; just reinstall it with Sideloadly. Requires iOS 15 or later. Ads in this version are Google test ads. SHA-256: <code>b5200a3ed075d8d466c1148064a58ca010fd9b9b8a4780f6c8a18a0bcf3e3392</code>"
+  "ios_note": "The file isn't pre-signed: Sideloadly signs it with your Apple ID. With a free Apple ID, the game stops opening after 7 days; just reinstall it with Sideloadly. Requires iOS 15 or later. Ads in this version are Google test ads. SHA-256: <code>f224ffbf4f7f3604c12d9ad17f3e4eb3a5e4f555b6f2ad32f7e2a832105a14d3</code>"
   };
   const VI = {};
   const root = document.documentElement;
