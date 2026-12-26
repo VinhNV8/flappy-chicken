@@ -19,7 +19,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 a{color:light-dark(#1f6b14,#9fdc7a);text-underline-offset:3px}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.05;margin:0}
 .wrap{max-width:1180px;margin:auto;padding:0 20px}
 /* ---- Hero ---- */
@@ -47,6 +47,7 @@ a.gp[href]:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ol)}
 .gp.soon svg{color:#9fd8b6}
 .gp.as svg{color:#7cc4ff}.gp.as.soon svg{color:#a9cfee}
 .meta{font-size:14px;margin:14px 0 0;color:#4a3a28}
+@media(min-width:761px){.hero .wrap>div:first-child{padding-bottom:64px}}
 .phone{justify-self:center;width:min(100%,300px);border:10px solid var(--ol);border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;box-shadow:0 0 0 4px #fff6;background:#1a3816;align-self:end}
 .bamboo{position:absolute;inset:auto 0 0 0;height:60%;pointer-events:none;opacity:.9}
 .lang{position:absolute;top:14px;right:16px;z-index:3;display:flex;gap:4px;padding:4px;background:#fff9;border:2px solid var(--ol);border-radius:24px}
@@ -83,10 +84,10 @@ a.gp[href]:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ol)}
 .boss .shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .boss img{border:4px solid var(--ol);border-radius:18px}
 /* ---- iPhone ---- */
-.ios{background:linear-gradient(#cfeefc,#fdeec0);color:var(--ol);padding:56px 0}
-.ios h2{font-size:clamp(30px,4.6vw,44px)}
-.ios p.sub{margin:8px 0 26px;max-width:62ch}
-.ios p.sub a{color:inherit;font-weight:600}
+.onios{background:linear-gradient(#cfeefc,#fdeec0);color:var(--ol);padding:56px 0}
+.onios h2{font-size:clamp(30px,4.6vw,44px)}
+.onios p.sub{margin:8px 0 26px;max-width:62ch}
+.onios p.sub a{color:inherit;font-weight:600}
 .iphones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,36px);max-width:860px}
 .iphones li{margin:0}
 .ip{position:relative;background:#111;border:3px solid var(--ol);border-radius:clamp(26px,5vw,46px);padding:clamp(6px,1.1vw,10px);box-shadow:0 6px 0 var(--ol)}
@@ -107,6 +108,7 @@ footer{background:var(--band);color:#cfe3c4;font-size:14px}
 footer .wrap{padding:24px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:#fff6dc}
 @media(max-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.iphones{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;max-width:none}.iphones li{flex:0 0 min(58vw,220px);scroll-snap-align:start}}
 @media(max-width:760px){.hero .wrap,.boss .wrap,.install .wrap{grid-template-columns:1fr}.phone{width:min(78%,280px)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.dl{transition:none}.rail{scroll-behavior:auto}}
 </style>
@@ -198,7 +200,7 @@ footer a{color:#fff6dc}
 </div>
 </section>
 
-<section class="ios">
+<section class="onios">
 <div class="wrap">
 <h2 data-i="ip_h">Trên iPhone</h2>
 <p data-i="ip_p" class="sub">Game phủ kín màn hình dài của iPhone: trời và ruộng kéo dài thêm, không có viền đen. Ảnh được xuất từ game ở khổ màn hình iPhone 6.1 inch. <a href="#cai-dat-ios">Cách cài trên iPhone</a></p>
